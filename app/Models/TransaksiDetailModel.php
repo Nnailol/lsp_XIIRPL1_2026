@@ -21,7 +21,7 @@ class TransaksiDetailModel extends Model
 
     protected $useTimestamps = true;
     protected $createdField  = 'created_at';
-    protected $updatedField  = false;
+    protected $updatedField  = '';
 
     // Rincian item untuk satu transaksi, lengkap dengan nama & kode produk.
     public function getDetailByTransaksi(int $idTransaksi)
