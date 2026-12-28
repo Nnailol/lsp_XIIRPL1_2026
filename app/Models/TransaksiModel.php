@@ -12,21 +12,32 @@ class TransaksiModel extends Model
     protected $returnType       = 'array';
 
     protected $allowedFields = [
-        'id_produk',
-        'jumlah',
-        'total_harga'
+        'metode_pembayaran',
+        'total_harga',
+        'uang_bayar',
+        'kembalian',
     ];
 
     protected $useTimestamps = true;
     protected $createdField  = 'created_at';
     protected $updatedField  = 'updated_at';
 
-    // Fungsi untuk mengambil data transaksi beserta nama produk (JOIN)
+    // Riwayat transaksi (header) beserta ringkasan nama produk & jumlah item,
+    // digabung dari tabel transaksi_detail supaya tetap 1 baris per transaksi.
     public function getTransaksiLengkap()
     {
         return $this->db->table('transaksi')
-            ->select('transaksi.*, produk.nama_produk')
-            ->join('produk', 'produk.id_produk = transaksi.id_produk')
+            ->select("
+                transaksi.*,
+                COUNT(transaksi_detail.id_detail) as total_item,
+                GROUP_CONCAT(
+                    CONCAT(produk.nama_produk, ' x', transaksi_detail.jumlah)
+                    SEPARATOR ', '
+                ) as daftar_item
+            ")
+            ->join('transaksi_detail', 'transaksi_detail.id_transaksi = transaksi.id_transaksi')
+            ->join('produk', 'produk.id_produk = transaksi_detail.id_produk')
+            ->groupBy('transaksi.id_transaksi')
             ->orderBy('transaksi.created_at', 'DESC')
             ->get()
             ->getResultArray();

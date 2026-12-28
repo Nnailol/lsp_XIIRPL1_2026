@@ -28,9 +28,11 @@
                 <tr>
                     <th class="ps-3 text-center">No</th>
                     <th>Waktu Transaksi</th>
-                    <th>Nama Produk</th>
-                    <th class="text-center">Jumlah Beli</th>
-                    <th class="pe-3 text-start">Total Harga</th>
+                    <th>Item Dibeli</th>
+                    <th class="text-center">Metode</th>
+                    <th class="text-end">Total</th>
+                    <th class="text-end">Dibayar</th>
+                    <th class="pe-3 text-end">Kembalian</th>
                 </tr>
             </thead>
 
@@ -42,17 +44,32 @@
                             <i class="bi bi-clock me-1"></i>
                             <?= date('d-m-Y H:i', strtotime($t['created_at'])); ?>
                         </td>
-                        <td class="fw-semibold"><?= $t['nama_produk']; ?></td>
-                        <td class="text-center"><span class="badge text-bg-secondary"><?= $t['jumlah']; ?></span></td>
-                        <td class="text-start pe-3 fw-semibold text-success">
+                        <td class="fw-semibold">
+                            <?= esc($t['daftar_item']); ?>
+                            <br><small class="text-muted"><?= $t['total_item']; ?> jenis produk</small>
+                        </td>
+                        <td class="text-center">
+                            <?php if ($t['metode_pembayaran'] === 'qris') : ?>
+                                <span class="badge rounded-pill text-bg-info"><i class="bi bi-qr-code me-1"></i>QRIS</span>
+                            <?php else : ?>
+                                <span class="badge rounded-pill text-bg-secondary"><i class="bi bi-cash-coin me-1"></i>Tunai</span>
+                            <?php endif; ?>
+                        </td>
+                        <td class="text-end fw-semibold text-success">
                             Rp <?= number_format($t['total_harga'], 0, ',', '.'); ?>
+                        </td>
+                        <td class="text-end">
+                            Rp <?= number_format($t['uang_bayar'], 0, ',', '.'); ?>
+                        </td>
+                        <td class="pe-3 text-end">
+                            Rp <?= number_format($t['kembalian'], 0, ',', '.'); ?>
                         </td>
                     </tr>
                 <?php endforeach; ?>
 
                 <?php if (empty($transaksi)) : ?>
                     <tr>
-                        <td colspan="5" class="text-center text-muted py-4">Belum ada transaksi.</td>
+                        <td colspan="7" class="text-center text-muted py-4">Belum ada transaksi.</td>
                     </tr>
                 <?php endif; ?>
             </tbody>

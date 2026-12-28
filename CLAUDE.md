@@ -16,14 +16,21 @@ Tes: `composer test` (isinya masih tes contoh bawaan CodeIgniter).
 ## Struktur
 - `app/Config/Routes.php`: daftar URL
 - `app/Controllers/`: `Dashboard`, `Produk`, `Transaksi`, `Laporan`
-- `app/Models/`: `ProdukModel`, `TransaksiModel`
+- `app/Models/`: `ProdukModel`, `TransaksiModel` (header), `TransaksiDetailModel` (rincian item)
 - `app/Views/`: tampilan per fitur; kerangka di `layout/template.php`
-- `app/Database/Migrations/`: tabel `produk` dan `transaksi`
+- `app/Database/Migrations/`: tabel `produk`, `transaksi`, dan `transaksi_detail`
 
 ## Data
 - `produk`: `id_produk`, `kode_produk`, `nama_produk`, `harga`, `stok`
-- `transaksi`: `id_transaksi`, `id_produk`, `jumlah`, `total_harga` (satu produk per transaksi)
-- Belum ada foreign key; menghapus produk membuat transaksinya hilang dari riwayat (karena JOIN).
+- `transaksi` (header): `id_transaksi`, `metode_pembayaran` (`tunai`/`qris`), `total_harga`, `uang_bayar`, `kembalian`
+- `transaksi_detail` (rincian item, mendukung multi-item per transaksi): `id_detail`, `id_transaksi`, `id_produk`, `jumlah`, `harga_satuan`, `subtotal`
+- Belum ada foreign key constraint di level database; menghapus produk membuat item transaksinya hilang dari riwayat (karena JOIN).
+
+## Kasir / Transaksi
+- `/transaksi/create`: form kasir dengan keranjang multi-item (JS membangun `id_produk[]` & `jumlah[]` sebelum submit).
+- Metode pembayaran: **tunai** (input "uang diterima", kembalian dihitung otomatis, ditolak jika kurang) atau **qris** (dianggap pas, tanpa kembalian).
+- `Transaksi::save` memvalidasi di server (keranjang tidak kosong, jumlah > 0, stok cukup, uang tunai cukup) dan membungkus insert header+detail serta pengurangan stok dalam satu database transaction.
+- Alert sukses/gagal memakai flashdata (`pesan` di `/transaksi`, `error` di `/transaksi/create`), konsisten dengan pola yang sudah ada.
 
 ## Gaya
 - Teks antarmuka dan komentar berbahasa Indonesia.
@@ -31,10 +38,9 @@ Tes: `composer test` (isinya masih tes contoh bawaan CodeIgniter).
 
 ## Masalah yang diketahui (belum diperbaiki)
 1. Filter CSRF belum aktif di `app/Config/Filters.php`, walaupun form sudah memakai `csrf_field()`.
-2. Nama dan kode produk ditampilkan tanpa `esc()` (risiko XSS).
-3. Input produk dan transaksi belum divalidasi di server; jumlah beli negatif bisa menambah stok.
-4. `Transaksi::save` tidak memakai database transaction dan tidak menangani produk yang tidak ditemukan.
-5. Belum ada login.
+2. Nama dan kode produk di beberapa halaman lama (Produk, Laporan) masih ditampilkan tanpa `esc()` (risiko XSS). View transaksi yang baru sudah memakai `esc()`.
+3. Input di modul Produk belum divalidasi di server.
+4. Belum ada login.
 
 ## Aturan kerja
 - Jangan push ke `main` tanpa izin pemilik.
