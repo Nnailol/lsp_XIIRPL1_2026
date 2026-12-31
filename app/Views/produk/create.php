@@ -1,6 +1,14 @@
 <?= $this->extend('layout/template') ?>
 <?= $this->section('content') ?>
 
+<!-- Pesan error dari validasi server -->
+<?php if (session()->getFlashdata('error')) : ?>
+    <div class="alert alert-danger d-flex align-items-center rounded-4" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <?= esc(session()->getFlashdata('error')); ?>
+    </div>
+<?php endif; ?>
+
 <div class="row">
     <div class="col-lg-8">
 
@@ -19,7 +27,7 @@
                             <label for="kode_produk" class="form-label fw-medium">Kode Produk</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-maroon text-pink"><i class="bi bi-upc"></i></span>
-                                <input type="text" class="form-control text-muted" id="kode_produk" name="kode_produk" required autofocus>
+                                <input type="text" class="form-control text-muted" id="kode_produk" name="kode_produk" value="<?= old('kode_produk'); ?>" required autofocus>
                             </div>
                         </div>
 
@@ -27,7 +35,7 @@
                             <label for="nama_produk" class="form-label fw-medium">Nama Produk</label>
                             <div class="input-group">
                                 <span class="input-group-text text-pink bg-maroon"><i class="bi bi-tag"></i></span>
-                                <input type="text" class="form-control text-muted" id="nama_produk" name="nama_produk" required>
+                                <input type="text" class="form-control text-muted" id="nama_produk" name="nama_produk" value="<?= old('nama_produk'); ?>" required>
                             </div>
                         </div>
                     </div>
@@ -37,7 +45,7 @@
                             <label for="harga" class="form-label fw-medium">Harga</label>
                             <div class="input-group">
                                 <span class="input-group-text text-pink bg-maroon">Rp</span>
-                                <input type="number" class="form-control text-muted" id="harga" name="harga" min="0" required>
+                                <input type="number" class="form-control text-muted" id="harga" name="harga" min="0" value="<?= old('harga'); ?>" required>
                             </div>
                         </div>
 
@@ -45,7 +53,7 @@
                             <label for="stok" class="form-label fw-medium">Stok</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-maroon text-pink"><i class="bi bi-boxes"></i></span>
-                                <input type="number" class="form-control text-muted" id="stok" name="stok" min="0" required>
+                                <input type="number" class="form-control text-muted" id="stok" name="stok" min="0" value="<?= old('stok'); ?>" required>
                             </div>
                         </div>
                     </div>

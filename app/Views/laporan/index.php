@@ -34,8 +34,8 @@
                 ?>
                     <tr>
                         <td class="text-center"><?= $i++; ?></td>
-                        <td><?= $p['kode_produk']; ?></td>
-                        <td><?= $p['nama_produk']; ?></td>
+                        <td><?= esc($p['kode_produk']); ?></td>
+                        <td><?= esc($p['nama_produk']); ?></td>
                         <td>Rp <?= number_format($p['harga'], 0, ',', '.'); ?></td>
                         <td class="text-center"><?= $p['stok']; ?></td>
                         <td>Rp <?= number_format($subtotal, 0, ',', '.'); ?></td>

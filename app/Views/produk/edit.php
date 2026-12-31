@@ -1,6 +1,14 @@
 <?= $this->extend('layout/template') ?>
 <?= $this->section('content') ?>
 
+<!-- Pesan error dari validasi server -->
+<?php if (session()->getFlashdata('error')) : ?>
+    <div class="alert alert-danger d-flex align-items-center rounded-4" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <?= esc(session()->getFlashdata('error')); ?>
+    </div>
+<?php endif; ?>
+
 <div class="row">
     <div class="col-lg-8">
 
@@ -20,7 +28,7 @@
                             <div class="input-group">
                                 <span class="input-group-text bg-pink text-maroon"><i class="bi bi-upc"></i></span>
                                 <input type="text" class="form-control text-muted" id="kode_produk" name="kode_produk"
-                                    value="<?= $produk['kode_produk']; ?>" required>
+                                    value="<?= old('kode_produk', esc($produk['kode_produk'])); ?>" required>
                             </div>
                         </div>
 
@@ -29,7 +37,7 @@
                             <div class="input-group">
                                 <span class="input-group-text bg-pink text-maroon"><i class="bi bi-tag"></i></span>
                                 <input type="text" class="form-control text-muted" id="nama_produk" name="nama_produk"
-                                    value="<?= $produk['nama_produk']; ?>" required>
+                                    value="<?= old('nama_produk', esc($produk['nama_produk'])); ?>" required>
                             </div>
                         </div>
                     </div>
@@ -39,8 +47,8 @@
                             <label for="harga" class="form-label">Harga</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-pink text-maroon">Rp</span>
-                                <input type="number" class="form-control text-muted" id="harga" name="harga"
-                                    value="<?= $produk['harga']; ?>" required>
+                                <input type="number" class="form-control text-muted" id="harga" name="harga" min="0"
+                                    value="<?= old('harga', esc((string) $produk['harga'])); ?>" required>
                             </div>
                         </div>
 
@@ -48,8 +56,8 @@
                             <label for="stok" class="form-label">Stok</label>
                             <div class="input-group">
                                 <span class="input-group-text bg-pink text-maroon"><i class="bi bi-boxes"></i></span>
-                                <input type="number" class="form-control text-muted" id="stok" name="stok"
-                                    value="<?= $produk['stok']; ?>" required>
+                                <input type="number" class="form-control text-muted" id="stok" name="stok" min="0"
+                                    value="<?= old('stok', esc((string) $produk['stok'])); ?>" required>
                             </div>
                         </div>
                     </div>

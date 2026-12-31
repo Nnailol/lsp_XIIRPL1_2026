@@ -66,8 +66,8 @@
             ?>
                 <tr>
                     <td><?= $i++; ?></td>
-                    <td><?= $p['kode_produk']; ?></td>
-                    <td><?= $p['nama_produk']; ?></td>
+                    <td><?= esc($p['kode_produk']); ?></td>
+                    <td><?= esc($p['nama_produk']); ?></td>
                     <td>Rp. <?= number_format($p['harga'], 0, ',', '.'); ?></td>
                     <td><?= $p['stok']; ?></td>
                     <td class="text-left">

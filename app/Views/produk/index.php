@@ -41,8 +41,8 @@
                 <?php foreach ($produk as $p) : ?>
                     <tr>
                         <td class="ps-3 text-center"><?= $i++; ?></td>
-                        <td><span class="badge text-bg-light border"><?= $p['kode_produk']; ?></span></td>
-                        <td class="fw-semibold"><?= $p['nama_produk']; ?></td>
+                        <td><span class="badge text-bg-light border"><?= esc($p['kode_produk']); ?></span></td>
+                        <td class="fw-semibold"><?= esc($p['nama_produk']); ?></td>
                         <td class="text-start">Rp <?= number_format($p['harga'], 0, ',', '.'); ?></td>
                         <td class="text-center">
                             <!-- stok 5 ke bawah ditandai merah -->

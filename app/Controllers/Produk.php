@@ -37,54 +37,88 @@ class Produk extends BaseController
     
     public function save()
     {
-        // Simpan data produk
-        $this->produkModel->save([
+        $data = [
             'kode_produk' => $this->request->getVar('kode_produk'),
             'nama_produk' => $this->request->getVar('nama_produk'),
             'harga'       => $this->request->getVar('harga'),
-            'stok'        => $this->request->getVar('stok')
-        ]);
-    
+            'stok'        => $this->request->getVar('stok'),
+        ];
+
+        // Validasi server-side (lihat $validationRules di ProdukModel).
+        // Mencegah harga/stok negatif, field kosong, dan kode_produk ganda
+        // walaupun request dikirim langsung tanpa lewat form di browser.
+        if (! $this->produkModel->save($data)) {
+            session()->setFlashdata('error', implode(' ', $this->produkModel->errors()));
+            session()->setFlashdata('old', $data);
+
+            return redirect()->to('/produk/create')->withInput();
+        }
+
         // Tampilkan pesan berhasil
         session()->setFlashdata('pesan', 'Data berhasil ditambahkan.');
-    
+
         // Kembali ke halaman daftar produk
         return redirect()->to('/produk');
     }
 
-    
+
     public function edit($id)
     {
+        $produk = $this->produkModel->find($id);
+
+        if (! $produk) {
+            session()->setFlashdata('error', 'Produk tidak ditemukan.');
+
+            return redirect()->to('/produk');
+        }
+
         $data = [
             'title'  => 'Form Ubah Data Produk',
-            'produk' => $this->produkModel->find($id)
+            'produk' => $produk,
         ];
-    
+
         return view('produk/edit', $data);
     }
-    
+
     public function update($id)
     {
-        $this->produkModel->save([
+        if (! $this->produkModel->find($id)) {
+            session()->setFlashdata('error', 'Produk tidak ditemukan.');
+
+            return redirect()->to('/produk');
+        }
+
+        $data = [
             'id_produk'   => $id,
             'kode_produk' => $this->request->getVar('kode_produk'),
             'nama_produk' => $this->request->getVar('nama_produk'),
             'harga'       => $this->request->getVar('harga'),
-            'stok'        => $this->request->getVar('stok')
-        ]);
-    
+            'stok'        => $this->request->getVar('stok'),
+        ];
+
+        if (! $this->produkModel->save($data)) {
+            session()->setFlashdata('error', implode(' ', $this->produkModel->errors()));
+
+            return redirect()->to('/produk/edit/' . $id)->withInput();
+        }
+
         session()->setFlashdata('pesan', 'Data berhasil diubah.');
-    
+
         return redirect()->to('/produk');
     }
-    
+
     public function delete($id)
     {
-    $this->produkModel->delete($id);
+        if (! $this->produkModel->find($id)) {
+            session()->setFlashdata('error', 'Produk tidak ditemukan.');
 
-    session()->setFlashdata('pesan', 'Data berhasil dihapus.');
+            return redirect()->to('/produk');
+        }
 
-    return redirect()->to('/produk');
+        $this->produkModel->delete($id);
+
+        session()->setFlashdata('pesan', 'Data berhasil dihapus.');
+
+        return redirect()->to('/produk');
     }
-    
 }
