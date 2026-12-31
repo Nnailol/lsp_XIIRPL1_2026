@@ -1,7 +1,6 @@
 <?php
 $uri = service('request')->getUri();
 $seg = $uri->getSegment(1); // menu yang sedang aktif
-$isTransaksiCreate = $seg === 'transaksi' && $uri->getSegment(2) === 'create';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -105,9 +104,7 @@ $isTransaksiCreate = $seg === 'transaksi' && $uri->getSegment(2) === 'create';
     <!-- Script Global jQuery -->
     <script>
         $(document).ready(function() {
-            <?php if (! $isTransaksiCreate) : ?>
             $('.page-content').hide().fadeIn(500);
-            <?php endif; ?>
 
             $('.alert[data-auto-dismiss]').each(function() {
                 var alert = $(this);
